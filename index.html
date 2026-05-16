@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Método Desinflama — Desinflama tu abdomen en 7 días</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#2ecc71',
+                            dark: '#14532d',
+                            light: '#58d68d',
+                            glow: 'rgba(46, 204, 113, 0.3)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --green: #2ecc71;
+            --green-dark: #14532d;
+            --green-mid: #27ae60;
+            --green-light: #58d68d;
+            --green-glow: rgba(46, 204, 113, 0.35);
+            --green-glow-strong: rgba(46, 204, 113, 0.55);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffffff;
+            overflow-x: hidden;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--green), var(--green-dark)); border-radius: 10px; }
+
+        /* ===== CANVAS ===== */
+        #particles-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; opacity: 0.25;
+        }
+
+        /* ===== GLOW UTILITIES ===== */
+        .glow-green { box-shadow: 0 0 40px var(--green-glow), 0 0 80px rgba(46,204,113,0.15); }
+        .glow-green-strong {
+            box-shadow:
+                0 0 0 1px rgba(46,204,113,0.15),
+                0 0 30px var(--green-glow),
+                0 0 80px rgba(46,204,113,0.2),
+                0 20px 60px rgba(0,0,0,0.12);
+        }
+        .text-glow { text-shadow: 0 0 40px rgba(46,204,113,0.4); }
+
+        /* ===== GLASS ===== */
+        .glass {
+            background: rgba(255,255,255,0.80);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.45);
+        }
+        .glass-dark {
+            background: rgba(10,40,18,0.85);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(46,204,113,0.18);
+        }
+        .glass-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.8) inset;
+        }
+
+        /* ===== SECTION BACKGROUNDS ===== */
+        .bg-green-section {
+            background: linear-gradient(135deg, #0d3d20 0%, #14532d 40%, #166534 70%, #0d3d20 100%);
+            position: relative;
+        }
+        .bg-green-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(46,204,113,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .bg-green-light { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 50%, #f0fdf4 100%); }
+        .bg-green-soft { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
+        .gradient-hero {
+            background:
+                radial-gradient(ellipse 100% 70% at 70% -10%, rgba(46,204,113,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 20% 80%, rgba(20,83,45,0.04) 0%, transparent 60%),
+                #ffffff;
+        }
+        .gradient-cta { background: linear-gradient(135deg, #0d3d20 0%, #14532d 40%, #166534 70%, #0d3d20 100%); }
+
+        /* ===== HERO ===== */
+        .hero-glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* ===== EBOOK 3D ===== */
+        .ebook-wrapper {
+            position: relative;
+            perspective: 1000px;
+        }
+        .ebook-mockup {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: float-ebook 7s ease-in-out infinite;
+            will-change: transform;
+        }
+        .ebook-mockup::before {
+            content: '';
+            position: absolute; inset: -30px;
+            background: radial-gradient(circle, rgba(46,204,113,0.4) 0%, rgba(46,204,113,0.1) 50%, transparent 70%);
+            border-radius: 50%; z-index: -1;
+            animation: pulse-glow 3.5s ease-in-out infinite;
+        }
+        .ebook-mockup::after {
+            content: '';
+            position: absolute; bottom: -50px; left: 5%; right: 5%; height: 30px;
+            background: radial-gradient(ellipse, rgba(0,0,0,0.18) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: shadow-pulse 7s ease-in-out infinite;
+        }
+        /* Extra glow ring */
+        .ebook-glow-ring {
+            position: absolute;
+            inset: -15px;
+            border-radius: 30px;
+            background: transparent;
+            border: 1px solid rgba(46,204,113,0.25);
+            animation: ring-pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .ebook-glow-ring-2 {
+            position: absolute;
+            inset: -30px;
+            border-radius: 40px;
+            background: transparent;
+            border: 1px solid rgba(46,204,113,0.12);
+            animation: ring-pulse 4s ease-in-out infinite 0.8s;
+            pointer-events: none;
+        }
+
+        @keyframes float-ebook {
+            0%, 100% { transform: translateY(0) rotateY(-6deg) rotateX(4deg) scale(1); }
+            25% { transform: translateY(-18px) rotateY(3deg) rotateX(-2deg) scale(1.01); }
+            50% { transform: translateY(-8px) rotateY(6deg) rotateX(2deg) scale(1.005); }
+            75% { transform: translateY(-22px) rotateY(-3deg) rotateX(-4deg) scale(1.01); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(0.95); }
+            50% { opacity: 0.9; transform: scale(1.08); }
+        }
+        @keyframes shadow-pulse {
+            0%, 100% { transform: scaleX(1); opacity: 0.25; }
+            50% { transform: scaleX(0.85); opacity: 0.12; }
+        }
+        @keyframes ring-pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(1.04); }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 50%, #219a52 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(46,204,113,0.35), 0 1px 0 rgba(255,255,255,0.2) inset;
+        }
+        .btn-premium::before {
+            content: '';
+            position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transition: left 0.7s ease;
+        }
+        .btn-premium::after {
+            content: '';
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            box-shadow: 0 0 0 0 rgba(46,204,113,0.5);
+            animation: btn-pulse 3s ease-in-out infinite;
+        }
+        .btn-premium:hover::before { left: 100%; }
+        .btn-premium:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(46,204,113,0.5), 0 0 80px rgba(46,204,113,0.25), 0 1px 0 rgba(255,255,255,0.2) inset;
+        }
+        .btn-premium:active { transform: translateY(-1px) scale(0.98); }
+
+        @keyframes btn-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(46,204,113,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(46,204,113,0); }
+        }
+
+        .btn-white {
+            background: white;
+            color: #14532d;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1), 0 1px 0 rgba(255,255,255,0.9) inset;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .btn-white::before {
+            content: '';
+            position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(46,204,113,0.08), transparent);
+            transition: left 0.7s ease;
+        }
+        .btn-white:hover::before { left: 100%; }
+        .btn-white:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255,255,255,0.25), 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ===== CARDS ===== */
+        .card-premium {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(46,204,113,0.08);
+            position: relative; overflow: hidden;
+        }
+        .card-premium::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(46,204,113,0.4), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .card-premium:hover::before { opacity: 1; }
+        .card-premium:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(46,204,113,0.12), 0 10px 20px rgba(0,0,0,0.06);
+            border-color: rgba(46,204,113,0.25);
+        }
+
+        /* ===== PAIN CARDS ===== */
+        .pain-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .pain-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .pain-card:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+        .pain-card:hover::before { opacity: 1; }
+
+        /* ===== PAIN ICON ===== */
+        .pain-icon { background: linear-gradient(135deg, #fee2e2, #fecaca); animation: pain-pulse 3s ease-in-out infinite; }
+        @keyframes pain-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+        /* ===== FEATURE ITEMS ===== */
+        .feature-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .feature-item::after {
+            content: '';
+            position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(180deg, var(--green), var(--green-dark));
+            transform: scaleY(0); transform-origin: bottom;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 0 2px 2px 0;
+        }
+        .feature-item:hover::after { transform: scaleY(1); }
+        .feature-item:hover { background: linear-gradient(135deg, #f0fdf4, #ecfdf5) !important; transform: translateX(4px); }
+
+        /* ===== TESTIMONIALS CAROUSEL ===== */
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+        .testimonial-slide { flex: 0 0 100%; }
+        @media (min-width: 768px) {
+            .testimonial-slide { flex: 0 0 33.333%; }
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.8) inset;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute; top: -10px; right: 20px;
+            font-size: 8rem; line-height: 1;
+            color: rgba(46,204,113,0.08);
+            font-family: Georgia, serif;
+            pointer-events: none;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px rgba(46,204,113,0.12), 0 8px 16px rgba(0,0,0,0.06);
+            border-color: rgba(46,204,113,0.2);
+        }
+
+        /* Stars animated */
+        .star-animated {
+            animation: star-pop 0.4s ease both;
+        }
+        .star-animated:nth-child(1) { animation-delay: 0.1s; }
+        .star-animated:nth-child(2) { animation-delay: 0.2s; }
+        .star-animated:nth-child(3) { animation-delay: 0.3s; }
+        .star-animated:nth-child(4) { animation-delay: 0.4s; }
+        .star-animated:nth-child(5) { animation-delay: 0.5s; }
+        @keyframes star-pop {
+            0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+            70% { transform: scale(1.3) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* ===== GUARANTEE SEAL ===== */
+        .guarantee-seal { animation: seal-rotate 25s linear infinite; }
+        @keyframes seal-rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .guarantee-inner { animation: seal-counter 25s linear infinite; }
+        @keyframes seal-counter { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+
+        /* ===== SECTION DIVIDERS ===== */
+        .section-divider {
+            position: relative; overflow: hidden;
+            height: 60px; margin-top: -1px;
+        }
+        .section-divider svg { position: absolute; bottom: 0; width: 100%; }
+
+        /* ===== GRADIENT BACKGROUNDS ===== */
+        .gradient-soft { background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes hero-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-14px) rotate(1.5deg); }
+            50% { transform: translateY(-6px) rotate(0deg); }
+            75% { transform: translateY(-18px) rotate(-1.5deg); }
+        }
+        .hero-animated { animation: hero-float 5.5s ease-in-out infinite; }
+
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+        .image-float-animation { animation: gentle-float 4.5s ease-in-out infinite; }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #14532d 0%, #2ecc71 25%, #58d68d 50%, #2ecc71 75%, #14532d 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes badge-float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        .badge-float { animation: badge-float 3s ease-in-out infinite; }
+
+        @keyframes dot-ping {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.8); opacity: 0; }
+        }
+        .dot-ping { animation: dot-ping 2s ease-in-out infinite; }
+
+        /* ===== USER AVATAR ===== */
+        .user-avatar-gradient {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .user-avatar-gradient svg { width: 60%; height: 60%; fill: white; }
+
+        /* ===== SECTION TITLE ===== */
+        .section-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, rgba(46,204,113,0.12), rgba(46,204,113,0.06));
+            border: 1px solid rgba(46,204,113,0.2);
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #14532d;
+            margin-bottom: 16px;
+        }
+        .section-eyebrow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: dot-ping 2s ease-in-out infinite;
+        }
+
+        /* ===== STICKY CTA MOBILE ===== */
+        .sticky-cta-mobile {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 999;
+            padding: 12px 16px;
+            padding-bottom: max(12px, env(safe-area-inset-bottom));
+            background: rgba(10,40,18,0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(46,204,113,0.2);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sticky-cta-mobile.visible { transform: translateY(0); }
+        @media (min-width: 768px) {
+            .sticky-cta-mobile { display: none !important; }
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .hero-title { font-size: 2.6rem !important; line-height: 1.1 !important; }
+            .section-title { font-size: 1.9rem !important; }
+            .btn-text { font-size: 1rem !important; padding: 1rem 1.5rem !important; }
+            .ebook-mockup { width: 240px !important; height: 240px !important; }
+            .testimonial-img { width: 60px !important; height: 60px !important; }
+            .pain-icon { width: 60px !important; height: 60px !important; font-size: 1.5rem !important; }
+            .feature-num { width: 40px !important; height: 40px !important; font-size: 1rem !important; }
+            .guarantee-seal { width: 100px !important; height: 100px !important; }
+            .price-big { font-size: 3.2rem !important; }
+        }
+
+        /* ===== TOUCH DEVICE OVERRIDES ===== */
+        @media (hover: none) {
+            .btn-premium:hover { transform: none; }
+            .card-premium:hover { transform: none; }
+            .testimonial-card:hover { transform: none; }
+        }
+
+        /* ===== GRID DOTS BG ===== */
+        .dots-bg {
+            background-image: radial-gradient(rgba(46,204,113,0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* ===== NOISE TEXTURE ===== */
+        .noise::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none; opacity: 0.5; mix-blend-mode: multiply;
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ICON WRAPPER ===== */
+        .icon-wrapper {
+            background: linear-gradient(135deg, #2ecc71, #1a9048);
+            box-shadow: 0 8px 24px rgba(46,204,113,0.35), 0 0 0 1px rgba(46,204,113,0.1);
+            transition: all 0.4s ease;
+        }
+        .card-premium:hover .icon-wrapper {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 12px 32px rgba(46,204,113,0.45);
+        }
+
+        /* ===== CAROUSEL DOTS ===== */
+        .carousel-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: rgba(46,204,113,0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .carousel-dot.active {
+            background: var(--green);
+            width: 24px;
+            border-radius: 4px;
+        }
+    </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<!-- ==================== STICKY CTA MOBILE ==================== -->
+<div class="sticky-cta-mobile" id="sticky-mobile-cta">
+    <a href="https://pay.hotmart.com/C105505317C" target="_blank"
+       class="btn-premium text-white font-montserrat font-bold text-base px-6 py-3.5 rounded-2xl flex items-center justify-between w-full gap-3">
+        <div class="flex flex-col items-start leading-tight">
+            <span class="text-green-200 text-xs font-medium">Garantía 15 días</span>
+            <span class="text-white font-bold">OBTENER AHORA — $16 USD</span>
+        </div>
+        <div class="flex-shrink-0 w-9 h-9 bg-white/15 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+    </a>
+</div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="main-header">
+    <div class="mx-3 mt-3 rounded-2xl glass px-4 md:px-6 py-3 md:py-3.5 shadow-lg shadow-black/5 border border-white/40" id="header-inner">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <img src="https://i.imgur.com/Hq7HwiJ.png" alt="Natural SOS" class="h-9 md:h-14 w-auto">
+            <div class="flex items-center gap-3">
+                <span class="hidden md:flex items-center gap-1.5 text-green-700 text-xs font-medium">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full dot-ping"></span>
+                    15 días de garantía
+                </span>
+                <a href="#comprar" class="hidden md:inline-flex btn-premium text-white font-montserrat font-semibold px-5 md:px-7 py-2.5 rounded-full text-sm tracking-wide">
+                    QUIERO DESINFLAMARME
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section class="gradient-hero min-h-screen flex items-center relative pt-24 md:pt-28 pb-16 md:pb-20 overflow-hidden">
+    <!-- Background orbs -->
+    <div class="hero-glow-orb w-[600px] h-[600px] bg-green-400/8 top-[-100px] right-[-100px]"></div>
+    <div class="hero-glow-orb w-[400px] h-[400px] bg-green-600/5 bottom-[0px] left-[-100px]"></div>
+    <div class="hero-glow-orb w-[300px] h-[300px] bg-emerald-300/6 top-[30%] left-[40%]"></div>
+
+    <!-- Dots grid overlay -->
+    <div class="absolute inset-0 dots-bg opacity-40 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 w-full relative z-10">
+        <div class="grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
+
+            <!-- Left Content -->
+            <div class="text-center lg:text-left order-2 lg:order-1">
+                <!-- Eyebrow -->
+                <div class="inline-flex items-center gap-2 mb-5 md:mb-7" data-aos="fade-down" data-aos-duration="700">
+                    <span class="section-eyebrow">
+                        <span class="section-eyebrow-dot"></span>
+                        Método 100% Natural · Resultados Garantizados
+                    </span>
+                </div>
+
+                <!-- TITULO PRINCIPAL DE IMPACTO -->
+                <div class="mb-3 md:mb-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="50">
+                    <h1 class="font-montserrat font-black text-[2.2rem] sm:text-[2.8rem] md:text-[3.8rem] lg:text-[4.5rem] text-gray-900 leading-[1.08] tracking-tight">
+                        <span class="block">DESCUBRE CÓMO</span>
+                        <span class="block text-green-600">DESINFLAMAR TU ABDOMEN</span>
+                        <span class="block">EN SOLO <span class="shimmer-text">7 DÍAS</span></span>
+                    </h1>
+                </div>
+
+                <!-- Nombre del método -->
+                <h2 class="font-montserrat font-900 text-[3rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5rem] text-gray-900 leading-[1.05] mb-5 md:mb-7 hero-title tracking-tight"
+                    data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    Método<br>
+                    <span class="shimmer-text">Desinflama</span>
+                </h2>
+
+                <p class="font-inter text-base md:text-lg lg:text-xl text-gray-500 leading-relaxed mb-7 md:mb-9 max-w-xl mx-auto lg:mx-0"
+                   data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    Desinflama tu abdomen, recupera tu energía y transforma tu digestión en solo <strong class="text-green-600 font-semibold">7 días.</strong>
+                </p>
+
+                <!-- Badges -->
+                <div class="flex flex-wrap justify-center lg:justify-start gap-2 md:gap-2.5 mb-7 md:mb-9"
+                     data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
+                    <span class="flex items-center gap-1.5 bg-white border border-green-100 rounded-full px-3 md:px-4 py-1.5 text-xs md:text-sm font-medium text-gray-600 shadow-sm shadow-green-100/50">
+                        <svg class="w-3.5 h-3.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Método natural
+                    </span>
+                    <span class="flex items-center gap-1.5 bg-white border border-green-100 rounded-full px-3 md:px-4 py-1.5 text-xs md:text-sm font-medium text-gray-600 shadow-sm shadow-green-100/50">
+                        <svg class="w-3.5 h-3.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Resultados rápidos
+                    </span>
+                    <span class="flex items-center gap-1.5 bg-white border border-green-100 rounded-full px-3 md:px-4 py-1.5 text-xs md:text-sm font-medium text-gray-600 shadow-sm shadow-green-100/50">
+                        <svg class="w-3.5 h-3.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Fácil de seguir
+                    </span>
+                    <span class="flex items-center gap-1.5 bg-white border border-green-100 rounded-full px-3 md:px-4 py-1.5 text-xs md:text-sm font-medium text-gray-600 shadow-sm shadow-green-100/50">
+                        <svg class="w-3.5 h-3.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Recetas deliciosas
+                    </span>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-7 md:mb-9" data-aos="fade-up" data-aos-duration="700" data-aos-delay="350">
+                    <div class="flex items-center justify-center lg:justify-start gap-3">
+                        <span class="text-gray-300 text-xl md:text-2xl font-medium line-through decoration-red-400">$21 USD</span>
+                        <span class="bg-red-50 text-red-500 text-xs font-bold px-2.5 py-1 rounded-full border border-red-100">-24% OFF</span>
+                    </div>
+                    <div class="flex items-baseline justify-center lg:justify-start gap-2 mt-1.5">
+                        <span class="text-gray-400 text-base md:text-lg">Ahora:</span>
+                        <span class="text-5xl md:text-6xl lg:text-7xl font-montserrat font-900 shimmer-text price-big">$16</span>
+                        <span class="text-gray-400 text-lg md:text-xl">USD</span>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="flex flex-col items-center lg:items-start gap-3 md:gap-4"
+                     data-aos="fade-up" data-aos-duration="700" data-aos-delay="400">
+                    <a href="https://pay.hotmart.com/C105505317C" target="_blank"
+                       class="btn-premium text-white font-montserrat font-bold text-base md:text-lg px-7 md:px-10 py-4 md:py-5 rounded-2xl inline-flex items-center gap-3 w-full md:w-auto justify-center btn-text">
+                        <span>QUIERO DESINFLAMARME AHORA</span>
+                        <div class="flex-shrink-0 w-8 h-8 bg-white/15 rounded-xl flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </a>
+                    <div class="flex items-center gap-2 text-gray-400 text-xs md:text-sm font-inter">
+                        <svg class="w-3.5 h-3.5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                        Acceso inmediato · Pago seguro · 15 días de garantía
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right - Ebook Mockup -->
+            <div class="flex justify-center items-center order-1 lg:order-2 mb-8 lg:mb-0" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="100">
+                <div class="ebook-wrapper">
+                    <div class="ebook-mockup w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[26rem] lg:h-[26rem] relative">
+                        <!-- Glow rings -->
+                        <div class="ebook-glow-ring-2"></div>
+                        <div class="ebook-glow-ring"></div>
+
+                        <img src="https://i.ibb.co/j9vkvdP5/dise-obooksos-removebg-preview.png"
+                             alt="Método Desinflama - Ebook"
+                             class="w-full h-full object-contain drop-shadow-2xl hero-animated relative z-10">
+
+                        <!-- Floating badge top right -->
+                        <div class="absolute -top-4 -right-4 md:-top-5 md:-right-5 z-20 badge-float">
+                            <div class="bg-gradient-to-br from-green-500 to-green-700 text-white font-bold px-3 py-2 rounded-2xl text-xs md:text-sm shadow-lg shadow-green-500/40 border border-green-400/30">
+                                27 páginas
+                            </div>
+                        </div>
+
+                        <!-- Floating badge bottom left -->
+                        <div class="absolute -bottom-4 -left-4 md:-bottom-5 md:-left-5 z-20" style="animation: badge-float 4s ease-in-out infinite reverse;">
+                            <div class="glass rounded-2xl px-3 py-2 shadow-xl border border-white/60 flex items-center gap-2">
+                                <div class="w-7 h-7 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-gray-500 leading-none">Resultados en</div>
+                                    <div class="text-xs font-bold text-gray-800">7 días</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== DIVIDER ==================== -->
+<div class="relative h-16 bg-green-section -mt-1 overflow-hidden">
+    <svg class="absolute bottom-full w-full" viewBox="0 0 1440 64" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,0 C360,64 1080,64 1440,0 L1440,64 L0,64 Z" fill="#0d3d20"/>
+    </svg>
+</div>
+
+<!-- ==================== PAIN SECTION ==================== -->
+<section class="py-16 md:py-24 bg-green-section relative overflow-hidden noise">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-green-400/5 blur-[80px]"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[300px] rounded-full bg-green-600/8 blur-[60px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+        <div class="text-center mb-10 md:mb-16">
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-2 text-green-200 text-xs font-semibold tracking-widest uppercase mb-4">
+                <span class="w-1.5 h-1.5 bg-green-300 rounded-full animate-pulse"></span>
+                ¿Te suena familiar?
+            </span>
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl lg:text-5xl text-white mt-2 leading-tight section-title"
+                data-aos="fade-up">
+                Tu cuerpo te está pidiendo<br><span class="text-green-300">una solución real</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+            <div class="pain-card rounded-2xl md:rounded-3xl p-5 md:p-7 text-center" data-aos="fade-up" data-aos-delay="0">
+                <div class="pain-icon w-14 h-14 md:w-18 md:h-18 rounded-xl md:rounded-2xl flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-5 w-16 h-16">😣</div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-white mb-2">Inflamación constante</h3>
+                <p class="text-green-100/80 font-inter text-sm leading-relaxed">Te levantas hinchada y te acuestas hinchada. El abdomen se siente como una piedra después de comer.</p>
+            </div>
+            <div class="pain-card rounded-2xl md:rounded-3xl p-5 md:p-7 text-center" data-aos="fade-up" data-aos-delay="80">
+                <div class="pain-icon w-16 h-16 rounded-xl md:rounded-2xl flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-5" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">😴</div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-white mb-2">Cansancio extremo</h3>
+                <p class="text-green-100/80 font-inter text-sm leading-relaxed">No importa cuánto duermas, siempre te sientes agotada. La digestión lenta te roba toda tu energía.</p>
+            </div>
+            <div class="pain-card rounded-2xl md:rounded-3xl p-5 md:p-7 text-center" data-aos="fade-up" data-aos-delay="160">
+                <div class="pain-icon w-16 h-16 rounded-xl md:rounded-2xl flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-5" style="background:linear-gradient(135deg,#dbeafe,#93c5fd)">👗</div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-white mb-2">Ropa que no cierra</h3>
+                <p class="text-green-100/80 font-inter text-sm leading-relaxed">Tu ropa favorita ya no te queda. Evitas espejos y fotos porque no te reconoces.</p>
+            </div>
+            <div class="pain-card rounded-2xl md:rounded-3xl p-5 md:p-7 text-center" data-aos="fade-up" data-aos-delay="240">
+                <div class="pain-icon w-16 h-16 rounded-xl md:rounded-2xl flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-5" style="background:linear-gradient(135deg,#e9d5ff,#c4b5fd)">🍽️</div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-white mb-2">Incomodidad al comer</h3>
+                <p class="text-green-100/80 font-inter text-sm leading-relaxed">Cada comida es una ruleta rusa. Nunca sabes si te sentirás bien o terrible después.</p>
+            </div>
+            <div class="pain-card rounded-2xl md:rounded-3xl p-5 md:p-7 text-center" data-aos="fade-up" data-aos-delay="320">
+                <div class="pain-icon w-16 h-16 rounded-xl md:rounded-2xl flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-5" style="background:linear-gradient(135deg,#fce7f3,#f9a8d4)">😞</div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-white mb-2">Autoestima baja</h3>
+                <p class="text-green-100/80 font-inter text-sm leading-relaxed">La hinchazón afecta tu confianza. Dejas de salir, de vestirte como quieres, de sentirte tú.</p>
+            </div>
+            <div class="rounded-2xl md:rounded-3xl p-5 md:p-7 text-center border-2 border-green-300/20 bg-gradient-to-br from-green-400/10 to-green-500/5 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="400">
+                <div class="w-16 h-16 rounded-xl md:rounded-2xl flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-5 bg-gradient-to-br from-green-400 to-green-600 shadow-lg shadow-green-500/30">💚</div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-green-200 mb-2">Hay una solución</h3>
+                <p class="text-green-100 font-inter text-sm leading-relaxed font-medium">No tienes que vivir así. Tu cuerpo puede recuperar su balance natural en solo 7 días.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== DIVIDER ==================== -->
+<div class="h-px bg-gradient-to-r from-transparent via-green-200 to-transparent"></div>
+
+<!-- ==================== BENEFITS SECTION ==================== -->
+<section class="py-16 md:py-24 bg-green-light relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-green-400/5 rounded-full blur-[80px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[350px] h-[350px] bg-green-800/4 rounded-full blur-[60px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+        <div class="text-center mb-10 md:mb-16">
+            <span class="section-eyebrow" data-aos="fade-down">
+                <span class="section-eyebrow-dot"></span>
+                Beneficios
+            </span>
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-4 md:mb-5 section-title"
+                data-aos="fade-up">
+                Transformación real en <span class="text-green-600">7 días</span>
+            </h2>
+            <p class="text-base md:text-lg text-gray-500 max-w-2xl mx-auto font-inter" data-aos="fade-up" data-aos-delay="100">
+                Resultados concretos que sentirás desde el primer día aplicando el método.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+            <div class="card-premium glass-card rounded-2xl md:rounded-3xl p-5 md:p-7" data-aos="fade-up" data-aos-delay="0">
+                <div class="icon-wrapper w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-5">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-gray-900 mb-2">Reduce inflamación</h3>
+                <p class="text-gray-500 font-inter text-sm leading-relaxed">Elimina la hinchazón abdominal con alimentos estratégicos que calman tu sistema digestivo.</p>
+            </div>
+            <div class="card-premium glass-card rounded-2xl md:rounded-3xl p-5 md:p-7" data-aos="fade-up" data-aos-delay="80">
+                <div class="icon-wrapper w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-5">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-gray-900 mb-2">Mejora digestión</h3>
+                <p class="text-gray-500 font-inter text-sm leading-relaxed">Tu sistema digestivo funcionará óptimamente. Adiós a la pesadez y malestar post-comida.</p>
+            </div>
+            <div class="card-premium glass-card rounded-2xl md:rounded-3xl p-5 md:p-7" data-aos="fade-up" data-aos-delay="160">
+                <div class="icon-wrapper w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-5">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-gray-900 mb-2">Más energía</h3>
+                <p class="text-gray-500 font-inter text-sm leading-relaxed">Despierta con vitalidad y mantén tu energía alta todo el día sin caídas ni somnolencia.</p>
+            </div>
+            <div class="card-premium glass-card rounded-2xl md:rounded-3xl p-5 md:p-7" data-aos="fade-up" data-aos-delay="240">
+                <div class="icon-wrapper w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-5">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                </div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-gray-900 mb-2">Abdomen plano</h3>
+                <p class="text-gray-500 font-inter text-sm leading-relaxed">Siente la diferencia desde el día 3. Tu abdomen se sentirá plano, suave y ligero.</p>
+            </div>
+            <div class="card-premium glass-card rounded-2xl md:rounded-3xl p-5 md:p-7" data-aos="fade-up" data-aos-delay="320">
+                <div class="icon-wrapper w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-5">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-gray-900 mb-2">Recetas fáciles</h3>
+                <p class="text-gray-500 font-inter text-sm leading-relaxed">Platos deliciosos que preparas en minutos. Sin ingredientes complicados ni costosos.</p>
+            </div>
+            <div class="card-premium glass-card rounded-2xl md:rounded-3xl p-5 md:p-7" data-aos="fade-up" data-aos-delay="400">
+                <div class="icon-wrapper w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-5">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                </div>
+                <h3 class="font-montserrat font-bold text-base md:text-lg text-gray-900 mb-2">Paso a paso</h3>
+                <p class="text-gray-500 font-inter text-sm leading-relaxed">No tienes que pensar. Solo sigue el plan día a día y observa tu transformación.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== DIVIDER ==================== -->
+<div class="h-px bg-gradient-to-r from-transparent via-green-200 to-transparent"></div>
+
+<!-- ==================== WHAT'S INCLUDED ==================== -->
+<section class="py-16 md:py-24 bg-white relative overflow-hidden">
+    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[600px] bg-green-50/60 rounded-l-[80px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+        <div class="text-center mb-10 md:mb-16">
+            <span class="section-eyebrow" data-aos="fade-down">
+                <span class="section-eyebrow-dot"></span>
+                Dentro del eBook
+            </span>
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-4 md:mb-5 section-title"
+                data-aos="fade-up">
+                Todo lo que incluye<br><span class="text-green-600">tu método</span>
+            </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
+            <div class="flex justify-center order-2 lg:order-1" data-aos="fade-right" data-aos-duration="900">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-400/15 to-green-600/15 rounded-3xl blur-3xl transform scale-110"></div>
+                    <img src="https://i.imgur.com/Hea4pnK.png" alt="Contenido del eBook"
+                         class="relative rounded-2xl md:rounded-3xl shadow-2xl w-full max-w-xs md:max-w-md image-float-animation"
+                         style="box-shadow: 0 32px 64px rgba(0,0,0,0.12), 0 0 0 1px rgba(46,204,113,0.08);">
+                    <div class="absolute -top-4 -right-4 badge-float">
+                        <div class="bg-gradient-to-br from-green-500 to-green-700 text-white font-bold px-4 py-2 rounded-2xl text-sm shadow-lg shadow-green-500/40">
+                            27 páginas
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3 md:space-y-4 order-1 lg:order-2">
+                <div class="feature-item flex items-start gap-3 md:gap-4 p-4 md:p-5 bg-gray-50 rounded-xl md:rounded-2xl border border-transparent" data-aos="fade-left" data-aos-delay="0">
+                    <div class="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/25 feature-num">
+                        <span class="text-white font-bold text-sm">1</span>
+                    </div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-sm md:text-base text-gray-900 mb-0.5">Protocolo SOS de 7 Días</h3>
+                        <p class="text-gray-500 font-inter text-xs md:text-sm">Plan exacto con horarios específicos para cada comida, snack y rutina de bienestar.</p>
+                    </div>
+                </div>
+                <div class="feature-item flex items-start gap-3 md:gap-4 p-4 md:p-5 bg-gray-50 rounded-xl md:rounded-2xl border border-transparent" data-aos="fade-left" data-aos-delay="80">
+                    <div class="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/25 feature-num">
+                        <span class="text-white font-bold text-sm">2</span>
+                    </div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-sm md:text-base text-gray-900 mb-0.5">Lista de Compras Inteligente</h3>
+                        <p class="text-gray-500 font-inter text-xs md:text-sm">Todo organizado por categorías. Sin adivinar, sin desperdiciar dinero.</p>
+                    </div>
+                </div>
+                <div class="feature-item flex items-start gap-3 md:gap-4 p-4 md:p-5 bg-gray-50 rounded-xl md:rounded-2xl border border-transparent" data-aos="fade-left" data-aos-delay="160">
+                    <div class="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/25 feature-num">
+                        <span class="text-white font-bold text-sm">3</span>
+                    </div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-sm md:text-base text-gray-900 mb-0.5">Menús Diarios Completos</h3>
+                        <p class="text-gray-500 font-inter text-xs md:text-sm">Desayunos, almuerzos, cenas y snacks diseñados para desinflamar mientras disfrutas.</p>
+                    </div>
+                </div>
+                <div class="feature-item flex items-start gap-3 md:gap-4 p-4 md:p-5 bg-gray-50 rounded-xl md:rounded-2xl border border-transparent" data-aos="fade-left" data-aos-delay="240">
+                    <div class="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/25 feature-num">
+                        <span class="text-white font-bold text-sm">4</span>
+                    </div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-sm md:text-base text-gray-900 mb-0.5">Alimentos Recomendados</h3>
+                        <p class="text-gray-500 font-inter text-xs md:text-sm">Guía visual de los mejores alimentos antiinflamatorios y cómo combinarlos.</p>
+                    </div>
+                </div>
+                <div class="feature-item flex items-start gap-3 md:gap-4 p-4 md:p-5 bg-gray-50 rounded-xl md:rounded-2xl border border-transparent" data-aos="fade-left" data-aos-delay="320">
+                    <div class="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/25 feature-num">
+                        <span class="text-white font-bold text-sm">5</span>
+                    </div>
+                    <div>
+                        <h3 class="font-montserrat font-bold text-sm md:text-base text-gray-900 mb-0.5">Rutinas de Bienestar</h3>
+                        <p class="text-gray-500 font-inter text-xs md:text-sm">Ejercicios suaves, técnicas de respiración y hábitos matutinos que aceleran resultados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="py-16 md:py-24 bg-green-light relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-green-400/5 rounded-full blur-[60px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+        <div class="text-center mb-10 md:mb-14">
+            <span class="section-eyebrow" data-aos="fade-down">
+                <span class="section-eyebrow-dot"></span>
+                Testimonios reales
+            </span>
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-4 section-title" data-aos="fade-up">
+                Ellas ya transformaron<br>su <span class="text-green-600">abdomen</span>
+            </h2>
+        </div>
+
+        <!-- Carousel wrapper -->
+        <div class="relative overflow-hidden" id="testimonials-carousel">
+            <div class="testimonials-track" id="testimonials-track">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide px-2 md:px-3">
+                    <div class="testimonial-card rounded-2xl md:rounded-3xl p-5 md:p-7 h-full">
+                        <div class="flex gap-1 mb-3 md:mb-4">
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-gray-600 mb-4 md:mb-5 font-inter text-sm leading-relaxed">"En solo 3 días noté la diferencia. Mi abdomen se sintió más ligero y la ropa me quedaba mejor. No puedo creer que algo tan simple funcione tan bien."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="user-avatar-gradient w-10 h-10 rounded-full border-2 border-green-100 flex-shrink-0"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                            <div>
+                                <p class="font-semibold text-gray-900 text-sm">María G.</p>
+                                <p class="text-xs text-gray-400">Bogotá, Colombia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="testimonial-slide px-2 md:px-3">
+                    <div class="testimonial-card rounded-2xl md:rounded-3xl p-5 md:p-7 h-full">
+                        <div class="flex gap-1 mb-3 md:mb-4">
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-gray-600 mb-4 md:mb-5 font-inter text-sm leading-relaxed">"Llevaba años sintiéndome hinchada después de cada comida. Este método cambió mi digestión por completo. Ahora como tranquila y me siento ligera."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="user-avatar-gradient w-10 h-10 rounded-full border-2 border-green-100 flex-shrink-0"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                            <div>
+                                <p class="font-semibold text-gray-900 text-sm">Carolina R.</p>
+                                <p class="text-xs text-gray-400">Ciudad de México, México</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="testimonial-slide px-2 md:px-3">
+                    <div class="testimonial-card rounded-2xl md:rounded-3xl p-5 md:p-7 h-full">
+                        <div class="flex gap-1 mb-3 md:mb-4">
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-yellow-400 star-animated" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-gray-600 mb-4 md:mb-5 font-inter text-sm leading-relaxed">"El protocolo es súper fácil de seguir. Las recetas son deliciosas y no paso hambre. En una semana mi abdomen cambió visiblemente. ¡Lo recomiendo 100%!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="user-avatar-gradient w-10 h-10 rounded-full border-2 border-green-100 flex-shrink-0"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                            <div>
+                                <p class="font-semibold text-gray-900 text-sm">Laura M.</p>
+                                <p class="text-xs text-gray-400">Buenos Aires, Argentina</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel dots (mobile only) -->
+            <div class="flex justify-center gap-2 mt-6 md:hidden" id="carousel-dots">
+                <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+                <div class="carousel-dot" onclick="goToSlide(1)"></div>
+                <div class="carousel-dot" onclick="goToSlide(2)"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== VISUAL EXTRA SECTION ==================== -->
+<section class="py-16 md:py-24 bg-green-section relative overflow-hidden noise">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-green-400/6 blur-[80px]"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-green-600/8 blur-[60px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div class="order-2 lg:order-1" data-aos="fade-right" data-aos-duration="900">
+                <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-2 text-green-200 text-xs font-semibold tracking-widest uppercase mb-5">
+                    <span class="w-1.5 h-1.5 bg-green-300 rounded-full animate-pulse"></span>
+                    Bienestar total
+                </span>
+                <h2 class="font-montserrat font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-4 md:mb-5 leading-tight section-title">
+                    No solo desinflamas,<br><span class="text-green-300">transformas tu vida</span>
+                </h2>
+                <p class="text-base md:text-lg text-green-100/80 font-inter leading-relaxed mb-6 md:mb-7">
+                    El Método Desinflama no es solo una dieta. Es un cambio de hábitos que te devuelve la energía, la confianza y la libertad de sentirte bien en tu propio cuerpo.
+                </p>
+                <ul class="space-y-3 mb-7 md:mb-8">
+                    <li class="flex items-center gap-3">
+                        <div class="w-7 h-7 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0 border border-green-400/20">
+                            <svg class="w-3.5 h-3.5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span class="text-green-100 font-inter text-sm md:text-base">Digestión óptima sin esfuerzo</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-7 h-7 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0 border border-green-400/20">
+                            <svg class="w-3.5 h-3.5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span class="text-green-100 font-inter text-sm md:text-base">Energía sostenida todo el día</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-7 h-7 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0 border border-green-400/20">
+                            <svg class="w-3.5 h-3.5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span class="text-green-100 font-inter text-sm md:text-base">Piel más luminosa y saludable</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-7 h-7 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0 border border-green-400/20">
+                            <svg class="w-3.5 h-3.5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span class="text-green-100 font-inter text-sm md:text-base">Sueño reparador y profundo</span>
+                    </li>
+                </ul>
+                <a href="https://pay.hotmart.com/C105505317C" target="_blank"
+                   class="btn-white font-montserrat font-bold px-7 py-4 rounded-2xl inline-flex items-center gap-3 text-sm md:text-base">
+                    <span>COMENZAR MI TRANSFORMACIÓN</span>
+                    <div class="w-7 h-7 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-3.5 h-3.5 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </div>
+                </a>
+            </div>
+            <div class="order-1 lg:order-2 flex justify-center" data-aos="zoom-in" data-aos-duration="900" data-aos-delay="100">
+                <div class="relative w-full max-w-xs md:max-w-md">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-400/25 to-green-600/25 rounded-3xl blur-3xl transform scale-110"></div>
+                    <img src="https://i.imgur.com/Hea4pnK.png" alt="Bienestar y salud"
+                         class="relative rounded-2xl md:rounded-3xl shadow-2xl w-full image-float-animation"
+                         style="box-shadow: 0 32px 64px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1);">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GUARANTEE SECTION ==================== -->
+<section class="py-16 md:py-24 bg-green-soft relative overflow-hidden">
+    <div class="absolute inset-0 dots-bg opacity-30 pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 md:px-6 text-center relative z-10">
+        <div class="mb-8 md:mb-12" data-aos="zoom-in">
+            <div class="relative inline-block">
+                <div class="guarantee-seal w-28 h-28 md:w-40 md:h-40 mx-auto">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl">
+                        <circle cx="100" cy="100" r="95" fill="none" stroke="#2ecc71" stroke-width="2.5" stroke-dasharray="8 5"/>
+                        <circle cx="100" cy="100" r="85" fill="none" stroke="#27ae60" stroke-width="1.5"/>
+                        <circle cx="100" cy="100" r="78" fill="rgba(46,204,113,0.06)"/>
+                        <g class="guarantee-inner">
+                            <text x="100" y="82" text-anchor="middle" fill="#14532d" font-size="44" font-weight="800" font-family="Montserrat">15</text>
+                            <text x="100" y="108" text-anchor="middle" fill="#14532d" font-size="17" font-weight="600" font-family="Montserrat">DÍAS</text>
+                            <text x="100" y="128" text-anchor="middle" fill="#2ecc71" font-size="13" font-weight="500" font-family="Inter">GARANTÍA</text>
+                        </g>
+                    </svg>
+                </div>
+                <!-- Pulse ring -->
+                <div class="absolute inset-[-12px] rounded-full border-2 border-green-300/30 animate-ping" style="animation-duration: 3s;"></div>
+            </div>
+        </div>
+
+        <h2 class="font-montserrat font-bold text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-4 md:mb-5 section-title" data-aos="fade-up">
+            Tu inversión está <span class="text-green-600">protegida</span>
+        </h2>
+        <p class="text-base md:text-xl text-gray-500 font-inter leading-relaxed mb-7 md:mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+            Si el método no cumple tus expectativas, tienes <strong class="text-green-700">15 días de garantía</strong> para solicitar tu reembolso completo. Sin preguntas, sin complicaciones.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex items-center gap-2 bg-white rounded-2xl px-4 md:px-5 py-2.5 shadow-sm border border-green-100/50">
+                <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-gray-700 font-medium text-sm">Devolución 100%</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white rounded-2xl px-4 md:px-5 py-2.5 shadow-sm border border-green-100/50">
+                <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-gray-700 font-medium text-sm">Sin preguntas</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white rounded-2xl px-4 md:px-5 py-2.5 shadow-sm border border-green-100/50">
+                <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-gray-700 font-medium text-sm">Proceso simple</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CTA FINAL ==================== -->
+<section class="gradient-cta py-16 md:py-28 relative overflow-hidden noise" id="comprar">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-green-400/8 blur-[80px]"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[300px] rounded-full bg-green-600/10 blur-[60px]"></div>
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent via-transparent to-black/15"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 md:px-6 text-center relative z-10">
+        <div class="mb-5 md:mb-6" data-aos="fade-down">
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-5 py-2 text-white text-xs font-semibold tracking-widest uppercase">
+                <span class="w-1.5 h-1.5 bg-green-300 rounded-full animate-pulse"></span>
+                ÚLTIMA OPORTUNIDAD
+            </span>
+        </div>
+
+        <h2 class="font-montserrat font-bold text-3xl md:text-5xl lg:text-6xl text-white mb-4 md:mb-5 section-title leading-tight"
+            data-aos="fade-up">
+            Tu abdomen plano<br>te está esperando
+        </h2>
+        <p class="text-base md:text-xl text-green-100/80 font-inter leading-relaxed mb-8 md:mb-10 max-w-2xl mx-auto"
+           data-aos="fade-up" data-aos-delay="100">
+            No dejes que la inflamación controle tu vida. En 7 días puedes sentirte ligera, con energía y confiada de nuevo.
+        </p>
+
+        <div class="flex flex-col items-center gap-4 mb-8 md:mb-10" data-aos="fade-up" data-aos-delay="150">
+            <div class="flex items-baseline gap-3">
+                <span class="text-white/40 text-xl md:text-2xl line-through">$21 USD</span>
+                <span class="text-5xl md:text-6xl lg:text-7xl font-montserrat font-900 text-white price-big">$16</span>
+                <span class="text-white/60 text-lg md:text-xl">USD</span>
+            </div>
+            <span class="bg-red-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">Ahorra $5 hoy</span>
+        </div>
+
+        <a href="https://pay.hotmart.com/C105505317C" target="_blank"
+           class="inline-flex items-center justify-center gap-3 bg-white text-green-700 font-montserrat font-bold text-lg md:text-xl px-8 md:px-14 py-5 md:py-6 rounded-2xl w-full md:w-auto shadow-[0_20px_60px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.2)] hover:shadow-[0_30px_80px_rgba(0,0,0,0.35)] hover:scale-105 transition-all duration-400"
+           data-aos="zoom-in" data-aos-delay="200">
+            <span>OBTENER ACCESO AHORA</span>
+            <div class="w-8 h-8 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+        </a>
+
+        <p class="text-green-200/70 text-xs mt-4 font-inter" data-aos="fade-up" data-aos-delay="250">
+            🔒 Pago 100% seguro · Acceso inmediato · Descarga ilimitada · 15 días de garantía
+        </p>
+
+        <!-- Trust badges -->
+        <div class="flex flex-wrap justify-center gap-4 mt-8" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex items-center gap-2 bg-white/8 border border-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-sm">
+                <svg class="w-4 h-4 text-green-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                <span class="text-white/70 text-xs font-medium">Pago seguro</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/8 border border-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-sm">
+                <svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span class="text-white/70 text-xs font-medium">Acceso inmediato</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/8 border border-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-sm">
+                <svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span class="text-white/70 text-xs font-medium">Descarga ilimitada</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/8 border border-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-sm">
+                <svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span class="text-white/70 text-xs font-medium">15 días garantía</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-gray-950 text-white py-8 md:py-12">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
+            <div class="flex items-center gap-3">
+                <img src="https://i.imgur.com/Hq7HwiJ.png" alt="Natural SOS" class="h-8 md:h-11 w-auto brightness-0 invert opacity-80">
+                <span class="font-montserrat font-bold text-sm md:text-base text-white/80">Natural SOS</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6 text-xs text-gray-500">
+                <a href="#" class="hover:text-white transition-colors">Términos de uso</a>
+                <a href="#" class="hover:text-white transition-colors">Política de privacidad</a>
+                <a href="#" class="hover:text-white transition-colors">Contacto</a>
+            </div>
+        </div>
+        <div class="border-t border-gray-800/60 mt-6 md:mt-8 pt-6 md:pt-8 text-center text-gray-600 text-xs">
+            <p>© 2026 Natural SOS. Todos los derechos reservados.</p>
+            <p class="mt-1.5">Este producto es un eBook digital. Los resultados pueden variar según el compromiso individual.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+    // ===== AOS =====
+    AOS.init({
+        duration: 750,
+        once: true,
+        offset: 60,
+        easing: 'ease-out-cubic',
+    });
+
+    // ===== PARTICLES =====
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const isTouch = window.matchMedia('(hover: none)').matches;
+    const particleCount = isTouch ? 20 : 45;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedX = (Math.random() - 0.5) * 0.25;
+            this.speedY = (Math.random() - 0.5) * 0.25;
+            this.opacity = Math.random() * 0.35 + 0.05;
+            this.color = Math.random() > 0.5 ? '46,204,113' : '20,83,45';
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+            ctx.fill();
+        }
+    }
+    for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+    let frameCount = 0;
+    function animateParticles() {
+        frameCount++;
+        if (isTouch && frameCount % 2 !== 0) { requestAnimationFrame(animateParticles); return; }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ===== HEADER =====
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+            header.style.padding = '4px 0';
+        } else {
+            header.style.padding = '';
+        }
+    }, { passive: true });
+
+    // ===== STICKY MOBILE CTA =====
+    const stickyCta = document.getElementById('sticky-mobile-cta');
+    let heroSection = document.querySelector('section');
+    let heroBottom = 0;
+
+    function updateHeroBottom() {
+        heroBottom = heroSection.getBoundingClientRect().bottom + window.scrollY;
+    }
+    updateHeroBottom();
+    window.addEventListener('resize', updateHeroBottom);
+
+    window.addEventListener('scroll', () => {
+        if (window.innerWidth < 768) {
+            if (window.scrollY > heroBottom - window.innerHeight * 0.5) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        }
+    }, { passive: true });
+
+    // ===== TESTIMONIALS CAROUSEL =====
+    const track = document.getElementById('testimonials-track');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let currentSlide = 0;
+    let totalSlides = 3;
+    let autoplayInterval;
+    let isMobile = window.innerWidth < 768;
+
+    function goToSlide(index) {
+        currentSlide = index;
+        if (isMobile) {
+            track.style.transform = `translateX(-${index * 100}%)`;
+        }
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+    }
+    window.goToSlide = goToSlide;
+
+    function nextSlide() {
+        goToSlide((currentSlide + 1) % totalSlides);
+    }
+
+    function startAutoplay() {
+        autoplayInterval = setInterval(() => {
+            if (isMobile) nextSlide();
+        }, 4000);
+    }
+
+    function handleResize() {
+        isMobile = window.innerWidth < 768;
+        if (!isMobile) {
+            track.style.transform = '';
+        } else {
+            goToSlide(currentSlide);
+        }
+    }
+
+    window.addEventListener('resize', handleResize);
+    startAutoplay();
+
+    // Touch swipe for carousel
+    let startX = 0;
+    const carousel = document.getElementById('testimonials-carousel');
+    carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend', e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) goToSlide((currentSlide + 1) % totalSlides);
+            else goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+        }
+    }, { passive: true });
+
+    // ===== GSAP =====
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (!isTouch) {
+        gsap.to('.ebook-mockup', {
+            yPercent: -12,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.ebook-mockup',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.5
+            }
+        });
+    }
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // ===== TOUCH FEEDBACK =====
+    document.querySelectorAll('.btn-premium, .btn-white').forEach(btn => {
+        btn.addEventListener('touchstart', function() { this.style.transform = 'scale(0.97)'; }, { passive: true });
+        btn.addEventListener('touchend', function() { this.style.transform = ''; }, { passive: true });
+    });
+
+    // ===== HERO CINEMATIC ENTRANCE =====
+    window.addEventListener('load', () => {
+        gsap.from('.hero-title', { duration: 1.1, y: 50, opacity: 0, ease: 'power4.out', delay: 0.1 });
+        gsap.from('.ebook-wrapper', { duration: 1.3, x: 60, opacity: 0, scale: 0.95, ease: 'power4.out', delay: 0.2 });
+    });
+</script>
+</body>
+</html>
